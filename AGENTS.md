@@ -63,8 +63,11 @@
      - REFACTOR：グリーンを保ったまま整理
   3. 変更後は必ずフルバリデーションを実行  
      （テスト + lint + build）
-  4. ExecPlan の進捗を更新し、コミット  
-     （Conventional Commits + [TDD] タグ）
+  4. ExecPlan の進捗を更新し、**適切な単位でコミット**：
+     - **1コミット = 1論理的変更**：機能追加、バグ修正、リファクタリングは分離
+     - **Conventional Commits 形式**：`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`
+     - **[TDD] タグ**：テスト追加時は `test: [TDD] add tests for X`
+     - **コミットメッセージは後から読んで分かるように**：何を・なぜ変更したか
   5. ブロッカーは自律的に処理：  
      タスクの迂回や回避策を Decision Log に記録
 
