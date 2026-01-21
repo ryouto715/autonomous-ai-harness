@@ -29,8 +29,9 @@ sandbox_mode = "workspace-write"
 # ネットワークアクセス（CLI版はオン/オフのみ、ドメイン制御はCloud版で設定）
 network_access = true
 
-# 追加の書き込み許可パス（プロジェクト外で必要な場合のみ）
-writable_roots = []
+# 追加の書き込み許可パス
+# .git への書き込みを許可（コミット操作に必要）
+writable_roots = [".git"]
 
 # 一時ディレクトリへのアクセス
 exclude_tmpdir_env_var = true  # $TMPDIR を許可
