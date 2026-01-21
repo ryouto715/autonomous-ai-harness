@@ -136,7 +136,7 @@ shell_snapshot = true
 # -----------------------------------------------------------------------------
 [mcp_servers.playwright]
 command = "npx"
-args = ["-y", "@anthropic/mcp-playwright"]
+args = ["-y", "@playwright/mcp@latest"]
 tool_allowlist = [
     "browser_navigate",      # ページ遷移
     "browser_screenshot",    # スクリーンショット取得
