@@ -40,7 +40,10 @@
 
 ## フェーズ2：自律実装（人間の入力なし）
 - 確定した REQUIREMENTS.md を唯一の正とする。
-- .agent/PLANS.md のテンプレートに従い、  
+- **開発開始時に `.gitignore` を生成する**：
+  技術スタックに応じた適切な `.gitignore` を作成し、シークレット（`.env`, `*.pem`, `*.key`）、
+  依存関係（`node_modules/`, `venv/`）、ビルド成果物を除外する。
+- .agent/PLANS.md のテンプレートに従い、
   .agent/plans/main_execplan.md にメイン ExecPlan を生成する。
   - 必須内容：
     - 目的および REQUIREMENTS.md との対応関係
