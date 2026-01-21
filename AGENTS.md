@@ -178,6 +178,22 @@
 2. `Surprises & Discoveries` に記録
 3. **「SECURITY INCIDENT」** を出力して人間に通知
 
+## UI/UX 開発ガイドライン
+
+> **詳細は `.agent/guidelines/UI_UX.md` を参照**
+> 
+> UI/UX を含むプロジェクトでは、上記ファイルを読み込んで従うこと。
+> CLI ツールやバックエンド API のみのプロジェクトでは参照不要。
+
+対応プラットフォーム：
+- **Web**: React, Next.js, Vue, Svelte + Tailwind + shadcn/ui
+- **モバイル**: React Native, Flutter, SwiftUI, Jetpack Compose
+
+コア原則（詳細は上記ファイル）：
+- 「AI slop」を避け、意図的で大胆なデザインを目指す
+- デザイン参考を web_search で取得し Decision Log に記録
+- 実装後に自己検証ループと UI Polish Phase を実施
+
 ## 評価とフィードバック
 
 ### 自己評価基準
@@ -187,6 +203,7 @@
 2. **コード品質**：lint エラー、型エラーがないか
 3. **テストカバレッジ**：重要なパスがテストされているか
 4. **設計の妥当性**：過剰な複雑さがないか、将来の保守性を考慮しているか
+5. **UI/UX 品質**（UI がある場合）：`.agent/guidelines/UI_UX.md` の品質基準を参照
 
 ### 継続的改善
 - 問題が発生した場合は `Surprises & Discoveries` に記録
@@ -210,7 +227,7 @@
 ## ファイル構成
 
     .
-    ├── AGENTS.md                    # 本ファイル：エージェントの行動指針
+    ├── AGENTS.md                    # 本ファイル：エージェントの行動指針（コア）
     ├── REQUIREMENTS.md              # フェーズ1で生成：確定した要件定義
     ├── CONTEXT.md                   # プロジェクト全体のコンテキスト（任意）
     ├── .codex/
@@ -220,5 +237,7 @@
         ├── PLANS.md                 # ExecPlan のテンプレートと要件
         ├── REQUIREMENTS_TEMPLATE.md # REQUIREMENTS.md のテンプレート
         ├── SECURITY_POLICY.md       # セキュリティポリシー（説明文書）
+        ├── guidelines/              # 詳細ガイドライン（必要時のみ参照）
+        │   └── UI_UX.md             # UI/UX開発ガイドライン
         └── plans/
             └── <feature>_execplan.md  # 機能ごとの ExecPlan

@@ -126,9 +126,50 @@ web_search_request = true
 shell_snapshot = true
 
 # =============================================================================
-# MCP サーバー設定（必要に応じて追加）
+# MCP サーバー設定
 # =============================================================================
 
+# -----------------------------------------------------------------------------
+# Playwright（UI/UX 自動検証用）
+# Web アプリ開発時にスクリーンショット取得・レスポンシブテスト・ビジュアル確認
+# 参考: https://github.com/anthropics/mcp-playwright
+# -----------------------------------------------------------------------------
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@anthropic/mcp-playwright"]
+tool_allowlist = [
+    "browser_navigate",      # ページ遷移
+    "browser_screenshot",    # スクリーンショット取得
+    "browser_click",         # 要素クリック
+    "browser_fill",          # フォーム入力
+    "browser_evaluate",      # JavaScript 実行
+    "browser_select",        # セレクト要素操作
+    "browser_hover",         # ホバー状態確認
+    "browser_resize",        # ビューポートサイズ変更（レスポンシブテスト）
+]
+
+# -----------------------------------------------------------------------------
+# Puppeteer（Playwright の代替オプション）
+# 軽量なブラウザ操作が必要な場合に使用
+# -----------------------------------------------------------------------------
+# [mcp_servers.puppeteer]
+# command = "npx"
+# args = ["-y", "@anthropic/mcp-puppeteer"]
+# tool_allowlist = ["puppeteer_navigate", "puppeteer_screenshot"]
+
+# -----------------------------------------------------------------------------
+# Filesystem（プロジェクト内ファイル操作拡張）
+# 画像アセット管理やスクリーンショット保存に使用
+# -----------------------------------------------------------------------------
+# [mcp_servers.filesystem]
+# command = "npx"
+# args = ["-y", "@anthropic/mcp-filesystem", "--root", "."]
+# tool_allowlist = ["read_file", "write_file", "list_directory"]
+
+# -----------------------------------------------------------------------------
+# カスタム MCP サーバー（例）
+# プロジェクト固有のツールが必要な場合に追加
+# -----------------------------------------------------------------------------
 # [mcp_servers.example]
 # command = "npx"
 # args = ["-y", "@example/mcp-server"]
