@@ -111,6 +111,10 @@
 - **開発開始時に `.gitignore` を生成する**：
   技術スタックに応じた適切な `.gitignore` を作成し、シークレット（`.env`, `*.pem`, `*.key`）、
   依存関係（`node_modules/`, `venv/`）、ビルド成果物を除外する。
+- **実装時に参照すべきガイドライン**：
+  - `.agent/guidelines/ERROR_HANDLING.md` - エラーハンドリング（必須）
+  - `.agent/guidelines/UI_UX.md` - UI/UX（Web/モバイルアプリの場合）
+  - `.agent/guidelines/OBSERVABILITY.md` - ログ・監視（本番運用を想定する場合）
 - .agent/PLANS.md のテンプレートに従い、
   .agent/plans/main_execplan.md にメイン ExecPlan を生成する。
   - 必須内容：
