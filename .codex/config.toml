@@ -30,8 +30,9 @@ sandbox_mode = "workspace-write"
 network_access = true
 
 # 追加の書き込み許可パス
-# .git への書き込みを許可（コミット操作に必要）
-writable_roots = [".git"]
+# プロジェクトルート全体への書き込みを許可（コミット操作を含む）
+# "." はワークスペースルートを指し、.git ディレクトリも含む
+writable_roots = ["."]
 
 # 一時ディレクトリへのアクセス
 exclude_tmpdir_env_var = true  # $TMPDIR を許可
