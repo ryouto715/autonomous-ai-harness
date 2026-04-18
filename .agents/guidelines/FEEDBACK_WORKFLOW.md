@@ -269,7 +269,7 @@ Closes #[Issue番号]
 ### 6.1 feedback_config.toml
 
 ```toml
-# .codex/feedback_config.toml
+# .agents/feedback_config.toml
 
 [feedback]
 # フィードバック機能の有効化
@@ -342,7 +342,7 @@ labels = ["feedback"]
        ↓
 [GitHub Actions トリガー]
        ↓
-[Codex CLI 実行 → 実装]
+[AI エージェント実行 → 実装]
        ↓
 [PR 作成]
 ```
@@ -380,8 +380,11 @@ jobs:
         with:
           node-version: '20'
       
-      - name: Install Codex CLI
-        run: npm install -g @openai/codex
+      # AI ツール側は好みで選択。以下は Claude Code の例。
+      # Codex CLI: npm install -g @openai/codex
+      # Cursor CLI: 公式ドキュメント参照
+      - name: Install AI CLI
+        run: npm install -g @anthropic-ai/claude-code
       
       - name: Get Issue Details
         id: issue
@@ -403,12 +406,14 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b feedback/${{ steps.issue.outputs.number }}
       
-      - name: Run Codex to implement
+      # 以下は Claude Code の例。Codex CLI を使う場合は:
+      #   env: OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      #   run: codex --approval-mode full-auto --quiet "..."
+      - name: Run AI agent to implement
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          codex --approval-mode full-auto \
-            --quiet \
+          claude --print --dangerously-skip-permissions \
             "以下のフィードバックに対応する実装を行ってください。
             
             Issue #${{ steps.issue.outputs.number }}: ${{ steps.issue.outputs.title }}
@@ -510,12 +515,16 @@ jobs:
 
 ### 7.3 セットアップ手順
 
-1. **OpenAI API キーの設定**
+1. **AI ツールの API キー設定**
+   使用するツールに応じて以下のキーを Secrets に登録:
+   - Claude Code: `ANTHROPIC_API_KEY`
+   - Codex CLI: `OPENAI_API_KEY`
+   - Cursor: 各公式ドキュメント参照
    ```
    GitHub リポジトリ → Settings → Secrets and variables → Actions
    → New repository secret
-   → Name: OPENAI_API_KEY
-   → Value: sk-...
+   → Name: <ツールに応じたキー名>
+   → Value: <APIキー>
    ```
 
 2. **ワークフローファイルの配置**

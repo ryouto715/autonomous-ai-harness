@@ -322,7 +322,13 @@ ExecPlan の自己評価に以下を追加：
 
 ### 9.1 MCP Playwright 設定
 
-`.codex/config.toml` に設定済み：
+各 AI ツールの MCP 設定に Playwright を登録する。設定ファイル名はツールごとに異なる:
+
+- Claude Code: `.claude/mcp.json` または `~/.claude.json`
+- Codex CLI: `.codex/config.toml`
+- Cursor: `.cursor/mcp.json`
+
+設定例（Codex CLI の TOML 形式）:
 
 ```toml
 [mcp_servers.playwright]
@@ -339,6 +345,8 @@ tool_allowlist = [
     "browser_resize",
 ]
 ```
+
+Claude Code / Cursor はそれぞれの JSON 形式で同等の設定を記述する。プロジェクト固有の設定は各ツールの公式ドキュメントを参照。
 
 ### 9.2 UI 検証ワークフロー
 
