@@ -1,20 +1,22 @@
 # セキュリティポリシー
 
-このドキュメントは、Codex エージェントが自律的に動作する際のセキュリティポリシーを定義する。
+このドキュメントは、AI エージェント（Claude Code / Codex CLI / Cursor など）が自律的に動作する際のセキュリティポリシーを定義する。
 完全自律モードであっても、このポリシーに違反する操作は**絶対に実行してはならない**。
 
-最終更新: 2025-01-21
+最終更新: 2026-04-18
 
 
 ## 設定ファイルとの関係
 
-このドキュメントは**人間向けのポリシー説明**であり、実際のCodex動作は設定ファイルで制御される。
+このドキュメントは**人間向けのポリシー説明**であり、実際のツール動作は各ツールの設定ファイルで制御される。
 
 | ファイル | 役割 | 場所 |
 |----------|------|------|
-| `config.toml` | プロジェクト設定（自動読み込み） | `.codex/config.toml` |
-| `requirements.example.toml` | 管理者制約テンプレート | `.codex/requirements.example.toml` |
-| `SECURITY_POLICY.md` | ポリシーの説明と根拠（本ファイル） | `.agent/SECURITY_POLICY.md` |
+| `settings.json` / `settings.local.json` | Claude Code 設定 | `.claude/settings*.json` |
+| `config.toml` | Codex CLI 設定（自動読み込み） | `.codex/config.toml` |
+| `requirements.example.toml` | 管理者制約テンプレート（Codex CLI 用） | `.codex/requirements.example.toml` |
+| `main.mdc` | Cursor ルール | `.cursor/rules/main.mdc` |
+| `SECURITY_POLICY.md` | ポリシーの説明と根拠（本ファイル） | `.agents/SECURITY_POLICY.md` |
 
 **重要**: 設定ファイルの変更時は、本ドキュメントのポリシーと整合性を確認すること。
 
@@ -51,9 +53,9 @@
 
 ## 2. サンドボックス設定
 
-**実際の設定は `.codex/config.toml` で行う。**
+**実際の設定は各 AI ツールの設定ファイルで行う**（Claude Code: `.claude/settings.json`、Codex CLI: `.codex/config.toml`、Cursor: ツール側 UI/設定）。
 
-### 2.1 推奨設定
+### 2.1 推奨設定（Codex CLI 例）
 
 ```toml
 # .codex/config.toml
@@ -69,9 +71,9 @@ writable_roots = []
 ### 2.2 ネットワークアクセスについて
 
 **重要**: Codex CLI のネットワークアクセスはオン/オフのバイナリ制御のみ。
-ドメイン単位の許可リストは Codex Cloud 版でのみ設定可能。
+ドメイン単位の許可リストは Codex Cloud 版でのみ設定可能。Claude Code はコマンド許可リスト（`permissions.allow`）で WebFetch / WebSearch の粒度制御が可能。
 
-CLI でネットワークを有効化する場合:
+Codex CLI でネットワークを有効化する場合:
 
 ```toml
 [sandbox_workspace_write]
@@ -107,8 +109,8 @@ network_access = true
     ./**/*
 
     # 一時ファイル
-    /tmp/codex-*
-    /var/folders/**/codex-*
+    /tmp/codex-* /tmp/claude-*
+    /var/folders/**/codex-* /var/folders/**/claude-*
 
 ### 3.2 禁止パス（Denylist）
 
@@ -379,7 +381,7 @@ network_access = true
 
 ログは以下の場所に保管される：
 
-    .agent/logs/
+    .agents/logs/
     ├── operations.log    # 操作ログ
     ├── network.log       # ネットワークアクセスログ
     └── security.log      # セキュリティイベントログ
@@ -393,7 +395,7 @@ network_access = true
 
 1. 新しい脅威パターンの発見
 2. プロジェクト要件の変更
-3. Codex プラットフォームのアップデート
+3. AI ツール（Claude Code / Codex CLI / Cursor など）のアップデート
 
 更新時は変更履歴セクションに記録すること。
 
@@ -409,5 +411,6 @@ network_access = true
 
 ## 参考資料
 
+- [Claude Code Settings](https://docs.claude.com/en/docs/claude-code/settings)
 - [OpenAI Codex Security](https://developers.openai.com/codex/security/)
-- [Codex Advanced Configuration](https://developers.openai.com/codex/config-advanced/)
+- [OpenAI Codex Advanced Configuration](https://developers.openai.com/codex/config-advanced/)

@@ -2,7 +2,7 @@
 
 この ExecPlan は生きたドキュメントである。`Progress`、`Surprises & Discoveries`、`Decision Log`、`Outcomes & Retrospective` セクションは、作業の進行に合わせて常に最新に保たなければならない。
 
-本ドキュメントは `.agent/PLANS.md` のガイドラインに従って作成・保守される。
+本ドキュメントは `.agents/EXECPLAN_GUIDE.md` のガイドラインに従って作成・保守される。
 
 
 ## Purpose / Big Picture

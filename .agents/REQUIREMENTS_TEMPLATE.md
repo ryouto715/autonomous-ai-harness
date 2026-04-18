@@ -235,7 +235,7 @@
 ### 8.2 品質基準
 
 - カバレッジ目標: ...
-- UI/UXチェック: `.agent/guidelines/UI_UX.md` 参照
+- UI/UXチェック: `.agents/guidelines/UI_UX.md` 参照
 
 
 ---
@@ -260,8 +260,10 @@
 
 ### 9.2 フィードバック設定
 
+フィードバック機能の挙動は、使用する AI ツールの設定ファイルに反映する（Codex CLI の場合 `.codex/feedback_config.toml`、Claude Code の場合 `.claude/settings.json` のメタデータ or プロジェクト独自設定）。
+
 ```toml
-# .codex/feedback_config.toml に反映
+# 例: Codex CLI — .codex/feedback_config.toml
 [feedback]
 enabled = true/false
 auto_implement = true/false

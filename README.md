@@ -1,54 +1,77 @@
-# Codex Autonomous Starter
+# Autonomous AI Harness
 
-OpenAI Codex CLI を使った**完全自律型 AI 開発**のためのテンプレートリポジトリ。
+AI エージェント（Claude Code / Codex CLI / Cursor）を使った**完全自律型 AI 開発**のためのスタック非依存ハーネス。
 
-ユーザーは「何を作りたいか」を伝えるだけ。要件定義から実装、テスト、継続的改善まで、AI エージェントが自律的に遂行する。
+ユーザーは「何を作りたいか」を伝えるだけ。要件定義から実装、テスト、継続的改善まで、AI エージェントが自律的に遂行する。**特定のフレームワーク・言語に依存しない**ので、Node/TS・Python・Go・Rust のどのプロジェクトにも導入できる。
+
+> Next.js + Supabase のフルスタック構成を同梱した実動スターターが必要な場合は、派生リポジトリ **`nextjs-supabase-ai-starter`** を参照（Track 2、別途公開予定）。
 
 ---
 
 ## 特徴
 
+- **マルチ AI ツール対応**: Claude Code を主、Codex CLI / Cursor を従として同じハーネスで動作
 - **フェーズ分割型ワークフロー**: 仕様策定 → 自律実装 → 継続的改善
 - **ゴールドリブン・アプローチ**: ユーザーの目的から最適な要件を導出
 - **TDD + SDD**: テスト駆動 + 仕様駆動の厳密な開発プロセス
-- **自己完結型**: 追加の質問なしで実装完了まで到達
+- **自己修正ループ**: 修正指示を `.agents/rules/` に蓄積して再発防止
 - **継続開発対応**: 初期構築後のリファクタリング・機能追加にも対応
-- **フィードバック駆動改善**: ユーザーフィードバックから自動で PR 作成
+- **フィードバック駆動改善**: ユーザーフィードバックから自動で PR 作成（オプション）
 
 ---
 
 ## クイックスタート
 
-### 1. テンプレートを使用
+### 1. テンプレートとして利用
 
 ```bash
-# GitHub からテンプレートとしてリポジトリを作成
+# GitHub テンプレート機能で新規リポジトリを作成
 # または直接クローン
-git clone https://github.com/YOUR_ORG/codex-autonomous-starter.git my-project
+git clone https://github.com/YOUR_ORG/autonomous-ai-harness.git my-project
 cd my-project
 ```
 
-### 2. Codex CLI をインストール
+### 2. 利用する AI ツールをインストール
+
+いずれか一つ以上:
 
 ```bash
+# Claude Code（推奨）
+# https://docs.claude.com/en/docs/claude-code/ からインストール
+
+# Codex CLI
 npm install -g @openai/codex
+
+# Cursor
+# https://cursor.sh/ からインストール
 ```
 
-### 3. OpenAI API キーを設定
+### 3. API キーを設定
+
+使用するツールに応じて設定:
 
 ```bash
+# Claude Code
+export ANTHROPIC_API_KEY="sk-ant-..."
+
+# Codex CLI
 export OPENAI_API_KEY="sk-..."
 ```
 
 ### 4. プロジェクトを開始
 
 ```bash
+# Claude Code の場合
+claude "タスク管理アプリを作りたい。シンプルで使いやすいものがいい。"
+
+# Codex CLI の場合
 codex "タスク管理アプリを作りたい。シンプルで使いやすいものがいい。"
 ```
 
-これだけで、エージェントが：
+これだけで、エージェントが:
+
 1. 市場調査・競合分析を実施
-2. REQUIREMENTS.md（要件定義書）を作成
+2. `REQUIREMENTS.md`（要件定義書）を作成
 3. ユーザー承認後、完全自律で実装
 4. テストを書きながら TDD で開発
 5. PR を作成して完了報告
@@ -59,26 +82,17 @@ codex "タスク管理アプリを作りたい。シンプルで使いやすい�
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                                                                     │
 │  フェーズ1: 目的起点の仕様策定                                        │
-│  ─────────────────────────────                                       │
 │  ユーザーの目的を理解 → 市場調査 → REQUIREMENTS.md 作成              │
 │  → ユーザー承認                                                      │
-│                                                                     │
 ├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
 │  フェーズ2: 完全自律実装                                              │
-│  ─────────────────────                                               │
 │  ExecPlan 生成 → TDD サイクル → 追加質問なしで実装完了               │
 │  → PR 作成 → 「MISSION COMPLETE」                                    │
-│                                                                     │
 ├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
 │  フェーズ3: 継続的改善（オプション）                                   │
-│  ──────────────────────────────                                      │
 │  フィードバック収集 → 自動分類 → GitHub Issue 作成                   │
 │  → 条件を満たせば自動で PR 作成                                       │
-│                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -88,170 +102,84 @@ codex "タスク管理アプリを作りたい。シンプルで使いやすい�
 
 ```
 .
-├── AGENTS.md                          # エージェント動作の中核定義
-├── CONTEXT.md                         # プロジェクトコンテキスト（テンプレート）
+├── CLAUDE.md                          # Claude Code 用エントリーポイント
+├── AGENTS.md                          # AI エージェント全般の行動指針（コア）
+├── CONTEXT.md                         # プロジェクト固有コンテキスト（要書き換え）
 ├── README.md                          # このファイル
 │
-├── .codex/
-│   ├── config.toml                    # Codex CLI 設定
-│   └── requirements.example.toml      # 管理者制約テンプレート
+├── .claude/                           # Claude Code 固有の設定（PR#1-4 で整備予定）
+├── .codex/                            # Codex CLI 固有の設定
+│   ├── config.toml
+│   └── requirements.example.toml
+├── .cursor/                           # Cursor 固有のルール（PR#1-4 で整備予定）
 │
-└── .agent/
+└── .agents/                           # AI エージェント共通のハーネス本体
+    ├── EXECPLAN_GUIDE.md              # ExecPlan のフォーマット・必須要件
     ├── REQUIREMENTS_TEMPLATE.md       # 要件定義書テンプレート
     ├── SECURITY_POLICY.md             # セキュリティポリシー
-    ├── PLANS.md                       # ExecPlan 管理
+    ├── guidelines/                    # 詳細ガイドライン（必要時のみ参照）
+    │   ├── UI_UX.md
+    │   ├── FEEDBACK_WORKFLOW.md
+    │   ├── ERROR_HANDLING.md
+    │   ├── OBSERVABILITY.md
+    │   └── AGENT_EVALUATION.md
+    ├── rules/                         # 自己修正ループの出力先
     ├── plans/                         # 個別の ExecPlan ファイル
-    │   └── EXAMPLE_execplan.md
-    └── guidelines/
-        ├── UI_UX.md                   # UI/UX 開発ガイドライン
-        ├── FEEDBACK_WORKFLOW.md       # フィードバック駆動ワークフロー
-        ├── ERROR_HANDLING.md          # エラーハンドリングガイドライン
-        ├── AGENT_EVALUATION.md        # エージェント評価・品質保証
-        └── OBSERVABILITY.md           # オブザーバビリティ設計
+    ├── skills/                        # 再利用スキル（PR#1-3 で整備予定）
+    └── workflows/                     # 共通ワークフロー（PR#1-3 で整備予定）
 ```
 
 ---
 
-## 主要ファイルの説明
+## 主要ファイル
+
+### CLAUDE.md
+
+Claude Code が最初に読むエントリーポイント。AGENTS.md と CONTEXT.md への誘導、自己修正ループの起動トリガーを定義。
 
 ### AGENTS.md
 
-エージェントの動作を定義する中核ファイル。Codex CLI が最初に読み込む。
+AI エージェント全般の動作を定義する中核ファイル。
 
 - フェーズ分割型ワークフローの定義
 - TDD + SDD の実装ルール
 - 継続開発モードの判断基準
-- コミット規約（Conventional Commits）
+- 自己修正ループ
+- 用語集
 
-### .codex/config.toml
+### CONTEXT.md
 
-Codex CLI の設定ファイル。プロジェクトレベルで自動読み込み。
+プロジェクト固有のコンテキストを記載するテンプレート。**導入時に実プロジェクトの情報で埋める必要がある**。
 
-```toml
-# 使用モデル
-model = "gpt-5.2-codex"
+### `.agents/EXECPLAN_GUIDE.md`
 
-# サンドボックスモード
-sandbox_mode = "workspace-write"
+ExecPlan（実行計画）の書き方・保守ルールの定義。複雑な作業を始める前に必読。
 
-# 承認ポリシー（autonomous プロファイルでは "never"）
-approval_policy = "untrusted"
-```
+### `.agents/SECURITY_POLICY.md`
 
-**プロファイル**:
-- `autonomous`: 完全自律モード（推奨）
-- `research`: 読み取り専用の調査モード
-- `development`: ネットワークアクセス有効の開発モード
-
-### .agent/REQUIREMENTS_TEMPLATE.md
-
-フェーズ1 で生成される REQUIREMENTS.md のテンプレート。
-
-- ビジョンとゴール
-- 市場・競合調査結果
-- 機能要件（MVP / 体験向上 / 差別化）
-- 技術スタック選定
-- UI/UX コンセプト
-- テスト戦略
-- フィードバック機能の設定
+AI エージェントが自律動作する際の境界を定義。完全自律モードでも絶対に違反してはならないルール。
 
 ---
 
-## 設定のカスタマイズ
+## AI ツール別の使い分け
 
-### サンドボックス設定
+| ツール | エントリーポイント | 主な用途 |
+|--------|----------------|---------|
+| **Claude Code**（推奨） | `CLAUDE.md` → `AGENTS.md` | 主要な開発作業 |
+| **Codex CLI** | `AGENTS.md` | CLI 完結の自律タスク |
+| **Cursor** | `.cursor/rules/main.mdc` → `AGENTS.md` | IDE 内の対話型編集 |
 
-```toml
-# .codex/config.toml
-
-# 安全モード（推奨）
-sandbox_mode = "workspace-write"
-
-[sandbox_workspace_write]
-network_access = false          # ネットワークアクセス
-writable_roots = ["."]          # 書き込み可能なパス
-```
-
-### 承認ポリシー
-
-| ポリシー | 動作 |
-|---------|------|
-| `untrusted` | 安全でない操作は承認を要求（推奨） |
-| `on-failure` | 失敗時のみ承認要求 |
-| `on-request` | モデルが判断 |
-| `never` | 承認を要求しない（完全自律） |
-
-### MCP サーバー（拡張機能）
-
-```toml
-# Playwright による UI 自動検証
-[mcp_servers.playwright]
-command = "npx"
-args = ["-y", "@playwright/mcp@latest"]
-```
+いずれも `.agents/` 配下を共有参照する。ツール固有の規約を `.claude/` や `.cursor/` に分散させず、`.agents/rules/` に集約することで一貫性を保つ。
 
 ---
 
-## 継続開発モード
+## 自己修正ループ
 
-初期構築完了後も、機能追加・リファクタリング・バグ修正に対応。
-
-### 変更規模の判断
-
-| 規模 | 例 | ExecPlan | REQUIREMENTS.md 更新 |
-|------|-----|----------|---------------------|
-| 軽微 | タイポ修正、1-2ファイルのバグ修正 | 不要 | 不要 |
-| 中規模 | 新機能追加、部分リファクタリング | 必要 | 検討 |
-| 大規模 | アーキテクチャ変更、技術スタック変更 | 必須 | 必須 |
-
-### 使用例
-
-```bash
-# 軽微な修正
-codex "ログインボタンの色を青から緑に変更して"
-
-# 中規模の機能追加
-codex "ユーザープロフィール画面に通知設定を追加したい"
-
-# 大規模な変更
-codex "認証方式を JWT から OAuth 2.0 に移行したい"
-```
-
----
-
-## フィードバック駆動改善（フェーズ3）
-
-ユーザーからのフィードバックを自動的に実装に反映。
-
-### 有効化
-
-REQUIREMENTS.md 作成時に設定：
-
-```toml
-# .codex/feedback_config.toml
-[feedback]
-enabled = true
-
-[auto_implement]
-enabled = true
-max_priority = "low"        # low までは自動実装
-```
-
-### ワークフロー
+ユーザー指摘や自身の誤りに気づいた時、AI は再発防止ルールを `.agents/rules/` に蓄積する。詳細は `AGENTS.md` の「自己修正ループ」節を参照。
 
 ```
-[ユーザーがフィードバック投稿]
-       ↓
-[アプリが GitHub Issue 作成]
-       ↓
-[auto-implement ラベル付与]
-       ↓
-[GitHub Actions → Codex CLI 実行]
-       ↓
-[自動で PR 作成]
+[修正指示] → [ルール追記] → [次回以降は自動で回避]
 ```
-
-詳細は [.agent/guidelines/FEEDBACK_WORKFLOW.md](.agent/guidelines/FEEDBACK_WORKFLOW.md) を参照。
 
 ---
 
@@ -263,79 +191,27 @@ max_priority = "low"        # low までは自動実装
 - **可逆性の確保**: 破壊的変更は段階的に実行、ロールバック手順を記録
 - **シークレット保護**: 環境変数パターンで機密情報を除外
 
-### 環境変数の除外パターン
-
-```toml
-exclude = [
-    "AWS_*", "AZURE_*", "GOOGLE_*",
-    "*_API_KEY", "*_SECRET*", "*_TOKEN", "*_PASSWORD",
-    "DATABASE_*", "DB_*"
-]
-```
-
-詳細は [.agent/SECURITY_POLICY.md](.agent/SECURITY_POLICY.md) を参照。
-
----
-
-## 開発ガイドライン
-
-### エラーハンドリング
-
-生のエラーをユーザーに見せないための実装パターン。
-
-- Error Boundary（React）の実装
-- API エラーレスポンスの標準化
-- ユーザーフレンドリーなエラーメッセージ設計
-- 構造化ログとセンシティブ情報のマスキング
-
-詳細は [.agent/guidelines/ERROR_HANDLING.md](.agent/guidelines/ERROR_HANDLING.md) を参照。
-
-### エージェント評価・品質保証
-
-エージェントが生成したコードの品質を評価するための基準。
-
-- REQUIREMENTS.md の評価チェックリスト
-- 生成コードのレビュー基準
-- 自動チェック（CI）の設定
-- ワークフロー全体のメトリクス
-
-詳細は [.agent/guidelines/AGENT_EVALUATION.md](.agent/guidelines/AGENT_EVALUATION.md) を参照。
-
-### オブザーバビリティ
-
-エージェントの動作とアプリケーションの状態を可視化。
-
-- Decision Log（意思決定の記録）
-- 構造化ログの実装
-- リクエストトレーシング
-- メトリクス収集とアラート設定
-
-詳細は [.agent/guidelines/OBSERVABILITY.md](.agent/guidelines/OBSERVABILITY.md) を参照。
+詳細は `.agents/SECURITY_POLICY.md` を参照。
 
 ---
 
 ## よくある質問
 
-### Q: Codex CLI のバージョンは？
+### Q: 特定のフレームワーク・言語が前提？
 
-最新版を推奨。`npm install -g @openai/codex` でインストール。
-
-### Q: Claude Code でも使える？
-
-AGENTS.md の設計思想は Claude Code でも適用可能。ただし、設定ファイル（.codex/config.toml）は Codex CLI 固有の形式。
+いいえ。本リポジトリはスタック非依存の汎用ハーネスです。Next.js や Supabase を同梱したフルスタック版が必要なら `nextjs-supabase-ai-starter`（別リポ、Track 2）を利用してください。
 
 ### Q: 既存プロジェクトに適用できる？
 
-可能。`.agent/` と `.codex/` をコピーし、CONTEXT.md にプロジェクト情報を記載すればエージェントが既存コードベースを理解して作業を開始する。
+可能。`.agents/`（と必要に応じて `.claude/` / `.codex/` / `.cursor/`）をコピーし、`CLAUDE.md` / `AGENTS.md` / `CONTEXT.md` をリポジトリルートに置けば、エージェントが既存コードベースを理解して作業を開始します。
+
+### Q: 複数の AI ツールを同時利用できる？
+
+できます。`.agents/` が全ツールの source of truth なので、同じルールが Claude Code / Codex CLI / Cursor で参照されます。ツール固有の設定（`.claude/` / `.codex/` / `.cursor/`）は並行して置いても衝突しません。
 
 ### Q: ネットワークアクセスが必要な場合は？
 
-```toml
-[sandbox_workspace_write]
-network_access = true
-```
-
-ただし、セキュリティリスクを理解した上で使用すること。
+各ツールの設定ファイルで制御します（Codex CLI: `.codex/config.toml` の `network_access = true`、Claude Code: `.claude/settings.json` の `permissions.allow`）。`.agents/SECURITY_POLICY.md` の許可ドメイン方針を必ず守ること。
 
 ---
 
