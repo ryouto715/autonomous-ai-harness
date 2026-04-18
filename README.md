@@ -125,8 +125,8 @@ codex "タスク管理アプリを作りたい。シンプルで使いやすい�
     │   └── AGENT_EVALUATION.md
     ├── rules/                         # 自己修正ループの出力先
     ├── plans/                         # 個別の ExecPlan ファイル
-    ├── skills/                        # 再利用スキル（PR#1-3 で整備予定）
-    └── workflows/                     # 共通ワークフロー（PR#1-3 で整備予定）
+    ├── skills/                        # 再利用スキル（readable-code / test-writing 同梱）
+    └── workflows/                     # 共通ワークフロー（後続で整備）
 ```
 
 ---
