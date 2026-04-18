@@ -1,7 +1,9 @@
-# CONTEXT.md - プロジェクトコンテキスト
+# CONTEXT.md - プロジェクトコンテキスト（テンプレート）
 
 このファイルはプロジェクト全体のコンテキストを管理する。
-エージェントが長時間実行する際や、新規参入時にプロジェクトの状態を素早く把握するために使用する。
+AI エージェント（Claude Code / Codex CLI / Cursor など）が長時間実行する際や新規参入時に、プロジェクト状態を素早く把握するために使用する。
+
+> **注意**: 本ファイルは `autonomous-ai-harness` 同梱のテンプレートである。プロジェクトに導入したら、`[プロジェクト名]` や `YYYY-MM-DD` 等のプレースホルダーを実際の値で置き換えること。テンプレート状態のままコミットしないこと。
 
 最終更新: YYYY-MM-DD HH:MM (UTC)
 
@@ -9,12 +11,15 @@
 ## プロジェクト概要
 
 ### 名前
+
 [プロジェクト名]
 
 ### 目的
-[1-2文でプロジェクトの目的を説明]
+
+[1-2 文でプロジェクトの目的を説明]
 
 ### 現在のステータス
+
 - [ ] 企画段階
 - [ ] 開発中
 - [ ] テスト中
@@ -23,77 +28,84 @@
 
 ## 技術スタック
 
+> プロジェクトで実際に使用する技術のみ記載する。未使用の行は削除してよい。
+
 ### 言語・ランタイム
-- 言語: [例: TypeScript 5.x]
-- ランタイム: [例: Node.js 20.x]
+
+- 言語: [例: TypeScript 5.x / Python 3.12 / Go 1.22]
+- ランタイム: [例: Node.js 22 LTS / Bun 1.x / Deno]
 
 ### フレームワーク
-- フロントエンド: [例: Next.js 14]
-- バックエンド: [例: Express / Hono]
-- テスト: [例: Vitest / Jest]
+
+- フロントエンド: [例: Next.js / Vue / SvelteKit / なし]
+- バックエンド: [例: Hono / Express / FastAPI / なし]
+- テスト: [例: Vitest / Jest / pytest]
 
 ### データストア
-- データベース: [例: PostgreSQL 16]
-- キャッシュ: [例: Redis]
+
+- データベース: [例: PostgreSQL / SQLite / なし]
+- キャッシュ: [例: Redis / なし]
 
 ### インフラ
-- ホスティング: [例: Vercel / AWS]
-- CI/CD: [例: GitHub Actions]
+
+- ホスティング: [例: Vercel / AWS / Fly.io / ローカルのみ]
+- CI/CD: [例: GitHub Actions / なし]
 
 
 ## ディレクトリ構造
 
+プロジェクトの主要ディレクトリのみ記載する。標準的な構造例:
+
     .
     ├── src/                    # ソースコード
-    │   ├── components/         # UIコンポーネント
-    │   ├── pages/              # ページ
-    │   ├── services/           # ビジネスロジック
-    │   └── utils/              # ユーティリティ
-    ├── tests/                  # テストファイル
+    ├── tests/                  # テスト
     ├── docs/                   # ドキュメント
-    └── scripts/                # ビルド・デプロイスクリプト
+    ├── scripts/                # スクリプト
+    ├── .agents/                # AI ハーネス（共通）
+    ├── .claude/                # Claude Code 固有設定
+    └── .codex/                 # Codex CLI 固有設定
 
 
 ## 重要なファイル
 
 | パス | 説明 |
 |------|------|
-| `src/index.ts` | エントリーポイント |
-| `src/config.ts` | 設定管理 |
-| `package.json` | 依存関係と npm スクリプト |
+| `[src/index.ts 等]` | エントリーポイント |
+| `[src/config.ts 等]` | 設定管理 |
+| `package.json` | 依存関係と scripts |
 
 
 ## 開発コマンド
 
 ### セットアップ
 
-    npm install
+    [例: npm install]
 
 ### 開発サーバー起動
 
-    npm run dev
+    [例: npm run dev]
 
-期待される出力: `Server running at http://localhost:3000`
+期待される出力: [例: `Server running at http://localhost:3000`]
 
 ### テスト実行
 
-    npm test
+    [例: npm test]
 
 ### ビルド
 
-    npm run build
+    [例: npm run build]
 
 ### Lint
 
-    npm run lint
+    [例: npm run lint]
 
 
 ## 環境変数
 
 | 変数名 | 説明 | 例 |
 |--------|------|-----|
-| `DATABASE_URL` | データベース接続文字列 | `postgresql://...` |
-| `API_KEY` | 外部API キー | `sk-...` |
+| `[DATABASE_URL]` | データベース接続文字列 | `postgresql://...` |
+| `[API_KEY]` | 外部 API キー | `sk-...` |
 
 注意: 実際の値は `.env` ファイルに記載し、リポジトリにはコミットしない。
 
@@ -115,7 +127,7 @@
 
 | ExecPlan | ステータス | 担当 | 最終更新 |
 |----------|----------|------|----------|
-| `.agent/plans/example_execplan.md` | 進行中 | エージェント | YYYY-MM-DD |
+| `.agents/plans/[feature]_execplan.md` | [進行中/完了] | [担当 AI / 人間] | YYYY-MM-DD |
 
 
 ## 既知の問題・技術的負債
@@ -128,23 +140,27 @@
 ## 外部依存
 
 ### API
+
 | サービス | 用途 | ドキュメント |
 |----------|------|--------------|
-| [例: Stripe] | 決済処理 | [社内Wikiへのパス] |
+| [例: Stripe] | 決済処理 | [社内 Wiki へのパス] |
 
 ### ライブラリ
+
 特殊な使い方をしているライブラリがあれば記載。
 
 | ライブラリ | 注意点 |
 |-----------|--------|
-| [例: date-fns] | UTCで統一、ローカルタイム変換は表示層のみ |
+| [例: date-fns] | UTC で統一、ローカルタイム変換は表示層のみ |
 
 
 ## 用語集
 
+プロジェクト固有の用語のみを記載する。ハーネス共通用語は `AGENTS.md` の用語集を参照。
+
 | 用語 | 定義 |
 |------|------|
-| [例: テナント] | マルチテナント環境における1顧客組織 |
+| [例: テナント] | マルチテナント環境における 1 顧客組織 |
 
 
 ---

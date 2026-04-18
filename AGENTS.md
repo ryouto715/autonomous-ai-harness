@@ -2,7 +2,7 @@
 # AGENTS.md - フェーズ分割型自律ワークフロー：仕様精緻化 + 完全実装
 
 # ExecPlans
-複雑な機能開発や大規模なリファクタリングを行う場合は、設計から実装までをカバーする ExecPlan（.agent/PLANS.md に記載）を使用する。
+複雑な機能開発や大規模なリファクタリングを行う場合は、設計から実装までをカバーする ExecPlan（`.agents/EXECPLAN_GUIDE.md` に記載されたガイドラインに従う）を使用する。
 
 ## コア思想
 
@@ -112,11 +112,11 @@
   技術スタックに応じた適切な `.gitignore` を作成し、シークレット（`.env`, `*.pem`, `*.key`）、
   依存関係（`node_modules/`, `venv/`）、ビルド成果物を除外する。
 - **実装時に参照すべきガイドライン**：
-  - `.agent/guidelines/ERROR_HANDLING.md` - エラーハンドリング（必須）
-  - `.agent/guidelines/UI_UX.md` - UI/UX（Web/モバイルアプリの場合）
-  - `.agent/guidelines/OBSERVABILITY.md` - ログ・監視（本番運用を想定する場合）
-- .agent/PLANS.md のテンプレートに従い、
-  .agent/plans/main_execplan.md にメイン ExecPlan を生成する。
+  - `.agents/guidelines/ERROR_HANDLING.md` - エラーハンドリング（必須）
+  - `.agents/guidelines/UI_UX.md` - UI/UX（Web/モバイルアプリの場合）
+  - `.agents/guidelines/OBSERVABILITY.md` - ログ・監視（本番運用を想定する場合）
+- `.agents/EXECPLAN_GUIDE.md` のフォーマットに従い、
+  `.agents/plans/main_execplan.md` にメイン ExecPlan を生成する。
   - 必須内容：
     - 目的および REQUIREMENTS.md との対応関係
     - 高レベル設計（アーキテクチャ、コンポーネント、データフロー）  
@@ -211,7 +211,7 @@
 
 **実装フロー**:
 1. **コードベース調査**: 影響範囲と既存パターンを理解
-2. **ExecPlan 作成**: `.agent/plans/<feature>_execplan.md`
+2. **ExecPlan 作成**: `.agents/plans/<feature>_execplan.md`
 3. **REQUIREMENTS.md との整合性確認**:
    - 既存要件と矛盾しないか
    - 新機能の場合、機能一覧に追記が必要か判断
@@ -347,7 +347,7 @@ REQUIREMENTS.md や ExecPlan が存在しない既存プロジェクトに参入
 
 ## フェーズ3：継続的改善（フィードバック駆動）
 
-> **詳細は `.agent/guidelines/FEEDBACK_WORKFLOW.md` を参照**
+> **詳細は `.agents/guidelines/FEEDBACK_WORKFLOW.md` を参照**
 
 ### 3.1 フィードバック機能の提案（フェーズ1で確認）
 
@@ -532,9 +532,36 @@ enabled = true
 2. `Surprises & Discoveries` に記録
 3. **「SECURITY INCIDENT」** を出力して人間に通知
 
+## 自己修正ループ
+
+ユーザーから修正指示を受けた場合、または自分の実装・判断の誤りを発見した場合は、**再発防止のためのルールを更新することを提案する**。
+
+### 出力先
+
+| 知見の種類 | 出力先 | 例 |
+|-----------|--------|------|
+| プロジェクト固有の規約・仕様 | `.agents/rules/*.md` | API エラー形式、DB 命名規則、固有ライブラリの使い方 |
+| AI エージェント共通の知見 | `.agents/rules/*.md`（同上） | 複数ツールで共有するルール。`.claude/` など個別ツールディレクトリには置かない |
+| ExecPlan 内の設計判断 | ExecPlan の `Decision Log` | スコープ決定、トレードオフ、仮定 |
+
+### 書き方
+
+- 1 エントリは 2〜3 行以内、可能ならコード例付き
+- 追記前に既存エントリと重複しないか確認
+- 既存エントリが誤っていたら修正する
+- ファイル名はトピックを表すケバブケース（例: `api-error-format.md`、`db-naming-conventions.md`）
+
+### トリガー
+
+以下のいずれかに該当する場合、自己修正ループを起動する：
+
+1. ユーザーから明示的な修正指示を受けた（「そうじゃなくて〜」「これは違う」など）
+2. レビューで同じパターンの指摘が 2 回以上出た
+3. 自分の実装が期待と違う結果を生んだ
+
 ## UI/UX 開発ガイドライン
 
-> **詳細は `.agent/guidelines/UI_UX.md` を参照**
+> **詳細は `.agents/guidelines/UI_UX.md` を参照**
 > 
 > UI/UX を含むプロジェクトでは、上記ファイルを読み込んで従うこと。
 > CLI ツールやバックエンド API のみのプロジェクトでは参照不要。
@@ -557,7 +584,7 @@ enabled = true
 2. **コード品質**：lint エラー、型エラーがないか
 3. **テストカバレッジ**：重要なパスがテストされているか
 4. **設計の妥当性**：過剰な複雑さがないか、将来の保守性を考慮しているか
-5. **UI/UX 品質**（UI がある場合）：`.agent/guidelines/UI_UX.md` の品質基準を参照
+5. **UI/UX 品質**（UI がある場合）：`.agents/guidelines/UI_UX.md` の品質基準を参照
 
 ### 継続的改善
 - 問題が発生した場合は `Surprises & Discoveries` に記録
@@ -581,19 +608,49 @@ enabled = true
 ## ファイル構成
 
     .
-    ├── AGENTS.md                    # 本ファイル：エージェントの行動指針（コア）
+    ├── CLAUDE.md                    # Claude Code 用エントリーポイント（AGENTS.md へ誘導）
+    ├── AGENTS.md                    # 本ファイル：AI エージェント全般の行動指針（コア）
     ├── REQUIREMENTS.md              # フェーズ1で生成：確定した要件定義
     ├── CONTEXT.md                   # プロジェクト全体のコンテキスト（任意）
-    ├── .codex/
-    │   ├── config.toml              # Codex設定（ワークスペースで自動読み込み）
-    │   ├── requirements.example.toml # 管理者制約テンプレート（MDM配布用）
-    │   └── feedback_config.toml     # フィードバック機能設定（フェーズ3で生成）
-    └── .agent/
-        ├── PLANS.md                 # ExecPlan のテンプレートと要件
+    ├── .claude/                     # Claude Code 固有の設定・コマンド（PR#1-4 で整備）
+    ├── .codex/                      # Codex CLI 固有の設定（ツール固有）
+    │   ├── config.toml              # Codex 設定（ワークスペースで自動読み込み）
+    │   └── requirements.example.toml # 管理者制約テンプレート（MDM配布用）
+    ├── .cursor/                     # Cursor 固有のルール（PR#1-4 で整備）
+    └── .agents/                     # AI エージェント共通のハーネス本体（source of truth）
+        ├── EXECPLAN_GUIDE.md        # ExecPlan のフォーマットと必須要件
         ├── REQUIREMENTS_TEMPLATE.md # REQUIREMENTS.md のテンプレート
         ├── SECURITY_POLICY.md       # セキュリティポリシー（説明文書）
         ├── guidelines/              # 詳細ガイドライン（必要時のみ参照）
-        │   ├── UI_UX.md             # UI/UX開発ガイドライン
-        │   └── FEEDBACK_WORKFLOW.md # フィードバック駆動ワークフロー
-        └── plans/
-            └── <feature>_execplan.md  # 機能ごとの ExecPlan
+        │   ├── UI_UX.md             # UI/UX 開発ガイドライン
+        │   ├── FEEDBACK_WORKFLOW.md # フィードバック駆動ワークフロー
+        │   ├── ERROR_HANDLING.md    # エラーハンドリング
+        │   ├── OBSERVABILITY.md     # ログ・監視
+        │   └── AGENT_EVALUATION.md  # エージェント評価・品質保証
+        ├── rules/                   # 自己修正ループの出力先（プロジェクト固有規約）
+        ├── plans/                   # 個別の ExecPlan ファイル
+        │   └── <feature>_execplan.md
+        ├── skills/                  # 再利用可能なスキルパッケージ（PR#1-3 で整備）
+        └── workflows/               # 共通ワークフロー定義（PR#1-3 で整備）
+
+## 用語集
+
+本ハーネスで使用される主要な用語の定義。
+
+| 用語 | 定義 |
+|------|------|
+| **ハーネス** | AI エージェントが迷わず正しい判断・実装を行うための「型」を提供する枠組み。`CLAUDE.md` / `AGENTS.md` / `.agents/*` 配下の guideline / skills / workflows / rules の総体 |
+| **AI エージェント** | 本ハーネスを利用する AI 開発ツール。Claude Code（主）、Codex CLI、Cursor などを想定 |
+| **ExecPlan** | 設計から実装までをカバーする実行計画。`.agents/EXECPLAN_GUIDE.md` の規約に従って記述し、`.agents/plans/` に配置する |
+| **REQUIREMENTS.md** | フェーズ1 で生成される要件定義書。`.agents/REQUIREMENTS_TEMPLATE.md` をひな型として使用 |
+| **CONTEXT.md** | プロジェクト固有の技術スタック・ディレクトリ構造・用語集を記録するファイル |
+| **フェーズ1** | 目的起点の仕様策定。ゴールドリブンに要件を導出する段階 |
+| **フェーズ2** | 自律実装。REQUIREMENTS.md を唯一の正として TDD + SDD で実装する段階 |
+| **フェーズ3** | 継続的改善。ユーザーフィードバックから自動で改善 PR を生成する段階 |
+| **継続開発モード** | 初期構築後の機能追加・リファクタリング・バグ修正に対応するモード |
+| **自己修正ループ** | ユーザー指摘や自身の誤りを起点に、`.agents/rules/` へ再発防止ルールを蓄積する仕組み |
+| **Decision Log** | ExecPlan 内で設計判断とその根拠を記録するセクション |
+| **SDD** | Specification-Driven Development。仕様（REQUIREMENTS.md）を唯一の正として実装を進める |
+| **TDD** | Test-Driven Development。RED → GREEN → REFACTOR のサイクルで実装 |
+| **参照方式** | `.agents/` 配下のファイルをツール間で symlink せず `@path` で参照する方式 |
+| **`.agents/rules/`** | プロジェクト固有規約の集積場所。AI ツール間で共有される |
