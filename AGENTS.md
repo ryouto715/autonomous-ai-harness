@@ -630,8 +630,10 @@ enabled = true
         ├── rules/                   # 自己修正ループの出力先（プロジェクト固有規約）
         ├── plans/                   # 個別の ExecPlan ファイル
         │   └── <feature>_execplan.md
-        ├── skills/                  # 再利用可能なスキルパッケージ（PR#1-3 で整備）
-        └── workflows/               # 共通ワークフロー定義（PR#1-3 で整備）
+        ├── skills/                  # 再利用可能なスキルパッケージ
+        │   ├── readable-code/       # リーダブルコードの原則
+        │   └── test-writing/        # テストコード作成スキル
+        └── workflows/               # 共通ワークフロー定義（後続で整備）
 
 ## 用語集
 
